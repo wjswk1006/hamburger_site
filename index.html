@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BURGER CRAFT | Premium Burger Kiosk</title>
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="kiosk-container">
+        <!-- 키오스크 디바이스 프레임 -->
+        <main class="kiosk-device" id="kiosk-device">
+            
+            <!-- 1. 대기 화면 (Welcome Screen) -->
+            <section class="screen active" id="screen-welcome">
+                <div class="welcome-bg-overlay"></div>
+                <div class="welcome-content">
+                    <div class="brand-logo">
+                        <span class="logo-accent">BURGER</span>CRAFT
+                    </div>
+                    <h1 class="welcome-title">PREMIUM<br>HANDCRAFTED<br>BURGER</h1>
+                    <p class="welcome-subtitle">가장 신선한 재료로 만드는 나만의 수제 버거</p>
+                    
+                    <div class="burger-showcase">
+                        <img src="assets/double_cheeseburger.png" alt="Featured Burger" class="floating-burger">
+                    </div>
+                    
+                    <div class="touch-to-start">
+                        <div class="pulse-ring"></div>
+                        <span class="touch-text">주문하려면 화면을 터치하세요</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. 식사 장소 선택 팝업 (Place Selector Overlay) -->
+            <div class="modal-overlay" id="overlay-place">
+                <div class="place-selector-card">
+                    <h2 class="modal-title">식사 하실 장소를 선택해 주세요</h2>
+                    <p class="modal-subtitle">Where would you like to eat?</p>
+                    <div class="place-options">
+                        <button class="place-btn" id="btn-eat-in" data-place="매장 식사">
+                            <div class="place-icon-wrapper">
+                                <svg class="place-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 22V11c0-1.1.9-2 2-2h14a2 2-0 0 1 2 2v11"/>
+                                    <path d="M12 2v7M9 5l3-3 3 3"/>
+                                    <path d="M8 22V14h8v8"/>
+                                </svg>
+                            </div>
+                            <span class="place-title">매장 식사</span>
+                            <span class="place-sub">Eat In</span>
+                        </button>
+                        <button class="place-btn" id="btn-take-out" data-place="포장 주문">
+                            <div class="place-icon-wrapper">
+                                <svg class="place-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 2L3 6v14a2 2-0 0 0 2 2h14a2 2-0 0 0 2-2V6l-3-4z"/>
+                                    <line x1="3" y1="6" x2="21" y2="6"/>
+                                    <path d="M16 10a4 4 0 0 1-8 0"/>
+                                </svg>
+                            </div>
+                            <span class="place-title">포장 주문</span>
+                            <span class="place-sub">Take Out</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. 메인 주문 화면 (Main Ordering Screen) -->
+            <section class="screen" id="screen-main">
+                <!-- 상단 헤더 -->
+                <header class="main-header">
+                    <div class="header-logo">
+                        <span class="logo-accent">BURGER</span>CRAFT
+                    </div>
+                    <div class="header-status">
+                        <span class="status-badge" id="badge-place">매장 식사</span>
+                        <button class="btn-reset" id="btn-home" title="처음으로">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M3 9l9-7 9 7v11a2 2-0 0 1-2 2H5a2 2-0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- 중앙 영역 (카테고리 + 상품 그리드) -->
+                <div class="main-body">
+                    <!-- 좌측 카테고리 사이드바 -->
+                    <nav class="category-sidebar">
+                        <button class="category-tab active" data-category="recommended">
+                            <span class="tab-emoji">⭐️</span>
+                            <span class="tab-name">추천 메뉴</span>
+                        </button>
+                        <button class="category-tab" data-category="burgers">
+                            <span class="tab-emoji">🍔</span>
+                            <span class="tab-name">단품 버거</span>
+                        </button>
+                        <button class="category-tab" data-category="sides">
+                            <span class="tab-emoji">🍟</span>
+                            <span class="tab-name">사이드</span>
+                        </button>
+                        <button class="category-tab" data-category="drinks">
+                            <span class="tab-emoji">🥤</span>
+                            <span class="tab-name">음료/디저트</span>
+                        </button>
+                    </nav>
+
+                    <!-- 우측 상품 그리드 컨테이너 -->
+                    <div class="products-container">
+                        <div class="products-grid" id="products-grid">
+                            <!-- JS를 통해 동적 생성 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 하단 장바구니 영역 -->
+                <footer class="cart-section">
+                    <div class="cart-header">
+                        <span class="cart-title">선택한 메뉴</span>
+                        <div class="cart-summary-top">
+                            총 수량: <span class="cart-count-val" id="cart-total-count">0</span>개
+                        </div>
+                    </div>
+                    
+                    <div class="cart-body" id="cart-list">
+                        <!-- 장바구니 아이템 동적 생성 -->
+                        <div class="cart-empty" id="cart-empty-msg">
+                            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="9" cy="21" r="1"/>
+                                <circle cx="20" cy="21" r="1"/>
+                                <path d="M1 1h4l2.68 13.39a2 2-0 0 0 2 1.61h9.72a2 2-0 0 0 2-1.61L23 6H6"/>
+                            </svg>
+                            <p>선택된 메뉴가 없습니다.</p>
+                        </div>
+                    </div>
+
+                    <div class="cart-footer">
+                        <div class="total-price-wrapper">
+                            <span class="total-label">결제 금액</span>
+                            <span class="total-price" id="cart-total-price">0원</span>
+                        </div>
+                        <div class="cart-actions">
+                            <button class="btn-cancel-all" id="btn-clear-cart">전체 취소</button>
+                            <button class="btn-pay" id="btn-go-pay">
+                                <span>결제하기</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="arrow-icon">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+
+            <!-- 4. 옵션 선택 모달 (Option Modal) -->
+            <div class="modal-overlay" id="overlay-options">
+                <div class="options-modal-card">
+                    <header class="modal-header">
+                        <h3 class="option-modal-title" id="opt-title">메뉴 옵션 선택</h3>
+                        <button class="btn-close-modal" id="btn-close-options">&times;</button>
+                    </header>
+                    
+                    <div class="options-modal-body">
+                        <!-- 선택 상품 정보 요약 -->
+                        <div class="selected-item-summary">
+                            <img src="" alt="" id="opt-item-img" class="opt-summary-img">
+                            <div class="opt-summary-info">
+                                <h4 id="opt-item-name">더블 체다 치즈버거</h4>
+                                <p id="opt-item-price">8,900원</p>
+                                <span class="cal-info" id="opt-item-calories">750 kcal</span>
+                            </div>
+                        </div>
+
+                        <!-- 옵션 대분류 1: 단품 vs 세트 (버거류일 때만 표시) -->
+                        <div class="option-group" id="group-menu-type">
+                            <h5 class="option-group-title">구분</h5>
+                            <div class="option-selector-row">
+                                <label class="option-pill-label">
+                                    <input type="radio" name="menu-type" value="single" checked>
+                                    <span class="pill-btn">단품</span>
+                                </label>
+                                <label class="option-pill-label">
+                                    <input type="radio" name="menu-type" value="set">
+                                    <span class="pill-btn">세트 (+3,000원)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 옵션 대분류 2: 세트 사이드 변경 (세트 선택 시 노출) -->
+                        <div class="option-group" id="group-set-side" style="display: none;">
+                            <h5 class="option-group-title">세트 사이드 변경</h5>
+                            <div class="option-cards-grid" id="grid-set-side">
+                                <!-- JS 동적 생성 -->
+                            </div>
+                        </div>
+
+                        <!-- 옵션 대분류 3: 세트 음료 변경 (세트 선택 시 노출) -->
+                        <div class="option-group" id="group-set-drink" style="display: none;">
+                            <h5 class="option-group-title">세트 음료 변경</h5>
+                            <div class="option-cards-grid" id="grid-set-drink">
+                                <!-- JS 동적 생성 -->
+                            </div>
+                        </div>
+
+                        <!-- 옵션 대분류 4: 재료 커스텀 (공통/추가선택) -->
+                        <div class="option-group" id="group-ingredients">
+                            <h5 class="option-group-title">재료 추가/제외</h5>
+                            <div class="ingredient-list" id="list-ingredients">
+                                <!-- JS 동적 생성 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="options-modal-footer">
+                        <div class="modal-price-display">
+                            <span class="label">선택 총 금액</span>
+                            <span class="price" id="opt-total-price">8,900원</span>
+                        </div>
+                        <button class="btn-add-to-cart" id="btn-confirm-options">장바구니에 담기</button>
+                    </footer>
+                </div>
+            </div>
+
+            <!-- 5. 결제 팝업 (Payment Popup Overlay) -->
+            <div class="modal-overlay" id="overlay-payment">
+                <div class="payment-card">
+                    <header class="modal-header">
+                        <h3>결제 수단 선택</h3>
+                        <button class="btn-close-modal" id="btn-close-payment">&times;</button>
+                    </header>
+                    <div class="payment-body" id="payment-step-select">
+                        <p class="payment-instruction">원하시는 결제 수단을 터치해 주세요.</p>
+                        <div class="payment-methods">
+                            <button class="pay-method-btn" data-method="card">
+                                <div class="pay-icon-wrapper">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                        <line x1="1" y1="10" x2="23" y2="10"/>
+                                    </svg>
+                                </div>
+                                <span>신용/체크카드</span>
+                            </button>
+                            <button class="pay-method-btn" data-method="pay">
+                                <div class="pay-icon-wrapper">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                    </svg>
+                                </div>
+                                <span>간편 결제 (페이)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="payment-body" id="payment-step-insert" style="display: none;">
+                        <h4 class="payment-status-title">카드를 꽂아주세요</h4>
+                        <p class="payment-status-desc">IC칩이 위로 향하도록 꽂아주시기 바랍니다.</p>
+                        
+                        <div class="payment-animation-container">
+                            <div class="kiosk-reader-mock">
+                                <div class="card-slot"></div>
+                                <div class="mock-card">
+                                    <div class="chip"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="loading-bar-wrapper">
+                            <div class="loading-bar-progress" id="pay-progress"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. 주문 완료 화면 (Order Complete Screen) -->
+            <section class="screen" id="screen-complete">
+                <div class="complete-container">
+                    <div class="success-icon-wrapper">
+                        <svg class="success-checkmark" viewBox="0 0 52 52">
+                            <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                            <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                        </svg>
+                    </div>
+                    
+                    <h1 class="complete-title">주문이 완료되었습니다!</h1>
+                    <p class="complete-subtitle">신용카드를 잊지 말고 회수해 주세요.</p>
+                    
+                    <div class="order-number-card">
+                        <span class="num-label">주문 번호</span>
+                        <span class="num-val" id="order-number">No. 248</span>
+                    </div>
+
+                    <div class="receipt-loader">
+                        <div class="receipt-paper">
+                            <div class="receipt-line"></div>
+                            <div class="receipt-line short"></div>
+                            <div class="receipt-line"></div>
+                        </div>
+                        <p class="receipt-text">영수증이 출력 중입니다...</p>
+                    </div>
+
+                    <div class="auto-close-msg">
+                        <span id="complete-timer">5</span>초 후에 시작 화면으로 이동합니다.
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JS Scripts (Non-Module for Local File Support) -->
+    <script src="js/menuData.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/kiosk.js"></script>
+</body>
+</html>
